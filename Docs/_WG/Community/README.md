@@ -38,7 +38,7 @@ Module containing ships made by the Wolfgate community
 - [`Resources/SharedMaps/_WG/Community/hercules.yml`](../../../Resources/SharedMaps/_WG/Community/hercules.yml)
 - [`Resources/SharedMaps/_WG/Community/kobold.yml`](../../../Resources/SharedMaps/_WG/Community/kobold.yml)
 - [`Resources/SharedMaps/_WG/Community/mayweather.yml`](../../../Resources/SharedMaps/_WG/Community/mayweather.yml)
-- [`Resources/SharedMaps/_WG/Commutity/serenus.yml`](../../../Resources/Prototypes/_WG/Community/serenus.yml)
+- [`Resources/SharedMaps/_WG/Community/serenus.yml`](../../../Resources/Prototypes/_WG/Community/serenus.yml)
 - [`Resources/SharedMaps/_WG/Community/snake_eater.yml`](../../../Resources/SharedMaps/_WG/Community/snake_eater.yml)
 - [`Resources/SharedMaps/_WG/Community/solarinterceptor1.yml`](../../../Resources/SharedMaps/_WG/Community/solarinterceptor1.yml)
 - [`Resources/SharedMaps/_WG/Community/vg_snake_eater.yml`](../../../Resources/SharedMaps/_WG/Community/vg_snake_eater.yml)
