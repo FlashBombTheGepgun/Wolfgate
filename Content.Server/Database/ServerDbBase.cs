@@ -23,6 +23,7 @@ using Content.Shared._WG.BloodChemistry; // WOLFGATE(BloodChemistry)
 using Content.Shared._WG.ChatFont; // WOLFGATE(ChatFont)
 using Content.Shared._WG.CombatMusic; // WOLFGATE(CombatMusic)
 using Content.Shared._WG.TypingBubble; // WOLFGATE(TypingBubble)
+using Content.Shared._WG.WalkingSound; // WOLFGATE(WalkingSound)
 using Content.Shared._WG.EmoteVoices; // WOLFGATE(EmoteVoices)
 using Content.Server._WG.Voice; // WOLFGATE(Voice)
 using Content.Shared._WG.Gags; // WOLFGATE(Gags)
@@ -383,9 +384,13 @@ namespace Content.Server.Database
                 InnateOrgans = InnateOrganJson.Deserialize(profile.InnateOrgans, log), // WOLFGATE(InnateOrgans)
                 AugmentUnlocks = WGAugmentRules.UnlocksFromStored(profile.AugmentUnlocks), // WOLFGATE(Augments)
                 AugmentFound = WGAugmentRules.FoundFromStored(profile.AugmentUnlocks), // WOLFGATE(Augments)
+                CyborgModules = Content.Shared._WG.CyborgModules.WGCyborgModuleRules.FromStored(profile.AugmentUnlocks), // WOLFGATE(CyborgModules): entries of their own beside the augments
+                CyborgModulesFree = Content.Shared._WG.CyborgModules.WGCyborgModuleRules.FreeFromStored(profile.AugmentUnlocks), // WOLFGATE(CyborgModules)
+                CyborgModulesFitted = Content.Shared._WG.CyborgModules.WGCyborgModuleRules.FromStored(profile.Augments), // WOLFGATE(CyborgModules)
                 BloodColor = WGBloodColourRules.FromStored(profile.BloodColor), // WOLFGATE(BloodColour)
                 BloodChemistry = WGBloodChemistryRules.FromStored(profile.BloodChemistry), // WOLFGATE(BloodChemistry)
                 ChatFont = WGChatFontRules.FromStored(profile.ChatFont), // WOLFGATE(ChatFont)
+                WalkingSound = WGWalkingSoundRules.FromStored(profile.WalkingSound), // WOLFGATE(WalkingSound)
                 VoiceColor = profile.VoiceColor, // WOLFGATE(ChatFormatting)
                 CombatMusic = WGCombatMusicRules.FromStored(profile.CombatMusic), // WOLFGATE(CombatMusic)
                 TypingIndicator = WGTypingBubbleRules.FromStored(profile.TypingIndicator), // WOLFGATE(TypingBubble)
@@ -458,9 +463,14 @@ namespace Content.Server.Database
             // WOLFGATE END
             profile.InnateOrgans = InnateOrganJson.Serialize(humanoid.InnateOrgans); // WOLFGATE(InnateOrgans)
             profile.AugmentUnlocks = WGAugmentRules.ToStored(humanoid.AugmentUnlocks, humanoid.AugmentFound); // WOLFGATE(Augments)
+            // WOLFGATE(CyborgModules) START: entries of their own in the augment columns, which a round rollback covers
+            profile.Augments = Content.Shared._WG.CyborgModules.WGCyborgModuleRules.AddTo(profile.Augments, humanoid.CyborgModulesFitted);
+            profile.AugmentUnlocks = Content.Shared._WG.CyborgModules.WGCyborgModuleRules.AddOwnedTo(profile.AugmentUnlocks, humanoid.CyborgModules, humanoid.CyborgModulesFree);
+            // WOLFGATE END
             profile.BloodColor = WGBloodColourRules.ToStored(humanoid.BloodColor); // WOLFGATE(BloodColour)
             profile.BloodChemistry = WGBloodChemistryRules.ToStored(humanoid.BloodChemistry); // WOLFGATE(BloodChemistry)
             profile.ChatFont = WGChatFontRules.ToStored(humanoid.ChatFont); // WOLFGATE(ChatFont)
+            profile.WalkingSound = humanoid.WalkingSound.Id; // WOLFGATE(WalkingSound)
             profile.VoiceColor = humanoid.VoiceColor; // WOLFGATE(ChatFormatting)
             profile.CombatMusic = WGCombatMusicRules.ToStored(humanoid.CombatMusic); // WOLFGATE(CombatMusic)
             profile.TypingIndicator = WGTypingBubbleRules.ToStored(humanoid.TypingIndicator); // WOLFGATE(TypingBubble)
